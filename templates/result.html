@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>ResumeAI</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="#">Features</a>
+        <button onclick="toggleMode()">🌙</button>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>Analysis Result</h1>
+
+    <div class="card">
+        <h2>Recommended Role</h2>
+        <p>{{ result.role }}</p>
+
+        <h3>Resume Score</h3>
+
+        <div class="progress">
+            <div class="progress-bar" style="width: {{ result.score }}%;">
+                {{ result.score }}%
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Skills Found</h2>
+
+        {% if result.skills %}
+            {% for skill in result.skills %}
+                <span class="skill">{{ skill }}</span>
+            {% endfor %}
+        {% else %}
+            <p>No skills detected</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Missing Skills</h2>
+
+        {% if result.missing %}
+            {% for skill in result.missing %}
+                <span class="skill missing">{{ skill }}</span>
+            {% endfor %}
+        {% else %}
+            <p>No missing skills 🎉</p>
+        {% endif %}
+    </div>
+
+    <br>
+    <a href="/" style="color:#38bdf8;">⬅ Back</a>
+</div>
+
+<div class="card">
+    <h2>Skill Match Chart</h2>
+</div>
+<div class="card">
+    <h2>Skill Analysis</h2>
+    <canvas id="skillChart"></canvas>
+</div>
+
+<script>
+function toggleMode() {
+    document.body.classList.toggle("light-mode");
+}
+</script>
+
+<script>
+    const found = {{ result["skills"]|length }};
+    const missing = {{ result["missing"]|length }};
+
+    const ctx = document.getElementById('skillChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Skills Found', 'Missing Skills'],
+            datasets: [{
+                label: 'Count',
+                data: [found, missing],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>

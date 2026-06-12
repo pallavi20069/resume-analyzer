@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>ResumeAI</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="#">Features</a>
+        <button onclick="toggleMode()">🌙</button>
+    </div>
+</nav>
+
+<div class="hero">
+
+    <h1>🚀 AI Resume Analyzer</h1>
+    <p class="subtitle">Analyze your resume and get instant career insights</p>
+
+    <form action="/analyze" method="POST" enctype="multipart/form-data" class="upload-box">
+        
+        <label class="file-label">
+            <input type="file" name="resume" required>
+            📄 Choose Resume
+        </label>
+
+        <button type="submit">Analyze Resume</button>
+    </form>
+
+</div>
+
+<!-- 🔥 Features Section -->
+<div class="features">
+
+    <div class="feature-card">
+        <h3>📊 Smart Scoring</h3>
+        <p>Get instant resume score based on skills</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>🎯 Job Matching</h3>
+        <p>Find best role based on your profile</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>⚡ Skill Analysis</h3>
+        <p>Identify missing skills to improve</p>
+    </div>
+    <div class="card">
+    <h2>Skill Analysis</h2>
+    <canvas id="skillChart"></canvas>
+</div>
+
+</div>
+
+<script>
+function toggleMode() {
+    document.body.classList.toggle("light-mode");
+}
+</script>
+
+</body>
+</html>
