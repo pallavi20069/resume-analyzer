@@ -99,6 +99,18 @@ http://127.0.0.1:5000
 * 📁 Resume history tracking
 * 🌐 Deployment on cloud (Render)
 
+- Implement advanced NLP techniques for intelligent resume parsing and semantic skill matching.
+- Add ATS (Applicant Tracking System) compatibility analysis.
+- Integrate job description matching with resume similarity scoring.
+- Provide personalized recommendations for improving resumes.
+- Support multiple document formats such as DOCX and image-based resumes.
+- Add user authentication and resume history management.
+- Generate downloadable PDF analysis reports.
+- Integrate cloud storage for uploaded resumes.
+- Build a recruiter dashboard to compare multiple candidates.
+- Enhance the UI with advanced analytics and interactive visualizations.
+- Deploy the application using cloud platforms with automated CI/CD pipelines.
+
 ---
 
 ## 👩‍💻 Author
